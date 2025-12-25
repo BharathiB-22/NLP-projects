@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sarcasm Detector 😏</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: #fff;
+        }
+
+        /* Floating animation background circles */
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.15);
+            animation: float 10s infinite ease-in-out alternate;
+            filter: blur(3px);
+        }
+
+        .circle:nth-child(1) {
+            width: 120px;
+            height: 120px;
+            top: 10%;
+            left: 10%;
+        }
+
+        .circle:nth-child(2) {
+            width: 200px;
+            height: 200px;
+            bottom: 15%;
+            right: 10%;
+            animation-duration: 14s;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            100% { transform: translateY(-40px); }
+        }
+
+        /* Glass card */
+        .container {
+            width: 500px;
+            padding: 35px;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.12);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 25px rgba(255,255,255,0.15);
+            animation: fadeIn 1.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 140px;
+            padding: 15px;
+            border-radius: 15px;
+            background: rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: #fff;
+            font-size: 16px;
+            outline: none;
+            resize: none;
+            transition: all .3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        textarea:focus {
+            border-color: #00eaff;
+            box-shadow: 0 0 15px rgba(0,234,255,0.6);
+        }
+
+        button {
+            margin-top: 20px;
+            background: linear-gradient(90deg, #00c6ff, #0072ff);
+            padding: 12px 30px;
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            transition: .3s ease;
+            transform: translateY(0);
+        }
+
+        button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 5px 20px rgba(0, 198, 255, 0.4);
+        }
+
+        .result {
+            margin-top: 25px;
+            font-size: 20px;
+            animation: pop 0.8s ease;
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Floating circles -->
+    <div class="circle"></div>
+    <div class="circle"></div>
+
+    <div class="container">
+        <h2>🤖 Sarcasm Detector</h2>
+
+        <form method="POST">
+            <textarea name="tweet" placeholder="Type a tweet here..."></textarea>
+            <button type="submit">Detect Sarcasm</button>
+        </form>
+
+        {% if result %}
+        <div class="result">
+            <h3>✨ Result: {{ result }}</h3>
+        </div>
+        {% endif %}
+    </div>
+
+</body>
+</html>
